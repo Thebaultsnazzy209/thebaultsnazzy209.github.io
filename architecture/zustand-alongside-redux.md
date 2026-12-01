@@ -1,5 +1,7 @@
 # Decision: adopting zustand alongside redux
 
+**Date:** 2024-09-11 to 2024-09-16
+
 A decision record for introducing zustand as the state management library for new modules in codebases that already use redux.
 
 - **Status:** Agreed (September 2024). First use: the new two-factor authentication feature in the mobile app.

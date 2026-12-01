@@ -1,5 +1,7 @@
 # i18n foundation: nested per-module locale files with compile-time key checks
 
+**Date:** 2026-01-20 to 2026-03-16
+
 How we set up translations in a large React web app so that an invalid key can never reach the translation function, and how that approach evolved when TypeScript hit its recursion limit.
 
 ## TL;DR

@@ -1,5 +1,7 @@
 # Why flat i18n keys: i18next-cli, reuse, and AI-created duplicates
 
+**Date:** 2026-03-30 to 2026-06-04
+
 Single-level translation keys in one namespace make string reuse the default and stop AI-generated code from minting a new copy of "All" in every module.
 
 ## Decision

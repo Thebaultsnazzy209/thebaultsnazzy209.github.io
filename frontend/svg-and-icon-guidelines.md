@@ -1,5 +1,7 @@
 # SVGs and icons: size, naming, dedupe, and image vs component
 
+**Date:** 2024-09-17 to 2026-02-24
+
 How to keep icons small, named by meaning, and not duplicated, and when an SVG should be an image instead of a React component.
 
 ## Bundle size

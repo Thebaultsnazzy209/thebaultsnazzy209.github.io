@@ -1,5 +1,7 @@
 # SaaS SSO case study: how Datadog, Slack and Atlassian model login methods and auth policy
 
+**Date:** 2026-08-21
+
 Research into how three SaaS products separate user identity, organization membership and authentication policy, based on public documentation.
 
 > This is an interpretation of documented external behavior, not any vendor's internal schema.

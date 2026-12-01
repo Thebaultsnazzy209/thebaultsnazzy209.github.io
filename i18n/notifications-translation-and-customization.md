@@ -1,5 +1,7 @@
 # Translating notifications: backend rules, and the cost of fully custom templates
 
+**Date:** 2026-05-06 to 2026-08-31
+
 Two related notes: the rules to follow when translating backend notifications, and the trade-offs of letting users write their own notification and email content.
 
 ## Part 1: Backend notification i18n rules

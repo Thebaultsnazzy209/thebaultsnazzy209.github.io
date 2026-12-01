@@ -1,5 +1,7 @@
 # Decision: piloting Amazon SES alongside SendGrid
 
+**Date:** 2026-07-23
+
 Recommendation: adopt Amazon SES starting with the new internal workflow emails send path as the pilot class, keep SendGrid for every existing mail class, and migrate class by class later.
 
 Written for engineering review after a web research pass and a full code inventory of the back-end repos. Challenge welcome.

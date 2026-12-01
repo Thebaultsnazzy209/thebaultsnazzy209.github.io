@@ -1,5 +1,7 @@
 # Small hygiene rules: select tests by data attributes, stop shipping debug logs
 
+**Date:** 2024-10-01 to 2026-02-02
+
 Two small habits that keep a frontend codebase maintainable.
 
 ## Select elements in tests by data attributes

@@ -1,5 +1,7 @@
 # CSpell in practice: words vs ignoreWords, editor vs CI, and why we removed it
 
+**Date:** 2025-05-19 to 2026-11-27
+
 A timeline of adopting a spell checker in a large codebase, the friction of adding it late, and the decision to remove it once AI wrote most of the code.
 
 ## Timeline

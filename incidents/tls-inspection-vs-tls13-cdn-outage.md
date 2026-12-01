@@ -1,5 +1,7 @@
 # Incident: corporate TLS 1.2 inspection vs a TLS 1.3-only CDN, and boot-rate alerting
 
+**Date:** 2026-08-28 to 2026-09-04
+
 A group of agents at a large restaurant brand could not load the app after we moved it behind a new CDN that only accepted TLS 1.3. This write-up covers the diagnosis, the fix, and how to detect this class of failure earlier.
 
 ## Summary
@@ -46,6 +48,18 @@ During the incident, the affected country showed **32 loads and 10 boots**, whil
 
 The monitor was created and routes to a dedicated RUM alert channel.
 
+## Proving it from the load balancer logs
+
+The original diagnosis can be reproduced from raw access logs, without relying on anyone's report:
+
+- Pull the last day before the cutover from the old path's load balancer logs and filter to the customer office's IP.
+- Group requests by negotiated TLS version and by claimed User-Agent. In one office, a subset of requests claimed a current Chrome yet negotiated TLS 1.2, next to many Chrome requests of the same version on TLS 1.3.
+- That combination is the proof. TLS negotiation lands on the highest version both sides support, and the server offered 1.3; Chrome has had 1.3 enabled permanently for years and no setting turns it off. The User-Agent is an HTTP header and survives any relay, while the handshake belongs to whatever box opened the connection. So something other than the browser makes the connection, and it tops out at TLS 1.2.
+- The TLS 1.2 bursts lined up with the last successful boots recorded in RUM for a user who was later blocked entirely.
+- The office disappears from the old path's logs after the cutover (traffic now enters via the CDN) and its TLS 1.2 machines are refused at the handshake. After the CDN's minimum version was lowered, a forced TLS 1.2 fetch of the document completed normally.
+
+What this does and does not prove: it shows a non-browser TLS stack on those machines, capped at 1.2. It cannot tell which product (endpoint security, corporate proxy, an isolation browser). That fact belongs to the customer's IT team.
+
 ## Follow-ups
 
 - Ask the customer's IT to **allowlist our domain** in their security software. It may also explain latency: in one case a TLS handshake took about 20 s to both our domain and a major search engine, which suggests the security software stalls connections.
@@ -57,5 +71,7 @@ The monitor was created and routes to a dedicated RUM alert channel.
 - Changing the minimum TLS version of an edge service is a breaking change for clients behind inspection proxies. Check real client TLS distributions before dropping a version.
 - Monitor from a layer that survives the failure. The component that fails cannot report its own failure.
 - A boot-rate ratio (started vs completed) is a cheap, general health signal for any embedded app.
+- Handshake version plus User-Agent in access logs identifies TLS-inspecting middleboxes: a browser claiming a modern version but negotiating an old TLS is not connecting directly.
+- Keep the old path's logs until the cutover is proven; they are the only evidence of what clients negotiated before.
 
-Sources: Slack #engineering_general thread, 2026-08-28 (follow-up 2026-09-04).
+Sources: Slack #engineering_general thread, 2026-08-28 (follow-up 2026-09-04); Claude artifact (2026-08).

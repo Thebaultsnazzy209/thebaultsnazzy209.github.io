@@ -1,5 +1,7 @@
 # Raw HTML in the UI: sanitize at the source, avoid dangerouslySetInnerHTML
 
+**Date:** 2026-03-31
+
 When HTML tags show up as text in several screens, the instinct is a frontend patch. The root cause is usually upstream, and `dangerouslySetInnerHTML` is not the answer.
 
 ## Root cause

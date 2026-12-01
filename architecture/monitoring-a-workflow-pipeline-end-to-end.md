@@ -1,5 +1,7 @@
 # Monitoring a multi-service workflow pipeline: map every hop, then pick the right mechanism
 
+**Date:** 2026-08-02 to 2026-08-06
+
 A method for deciding what to monitor in a pipeline that crosses several services (ticket event, rule match, workflow engine, action, reply), and for watching a migration from an old automation engine (V1) to a new one (V2) without a customer noticing first.
 
 This is the public, generalised version of an internal audit done in August 2026. Production volumes, schema details, endpoint inventories and open gaps were left out; the method and the lessons stay.

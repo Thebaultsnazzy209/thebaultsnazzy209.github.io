@@ -1,5 +1,7 @@
 # Feature flags: one structure, fail-open vs fail-closed, and cleanup after GA
 
+**Date:** 2025-09-30 to 2026-04-02
+
 How we replaced many ad-hoc whitelist formats with a single flag structure and one hook, the debate about what a missing flag should mean, and why flags must be removed once a feature is generally available (GA).
 
 ## TL;DR

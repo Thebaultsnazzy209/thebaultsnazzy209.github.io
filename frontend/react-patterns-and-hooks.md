@@ -1,5 +1,7 @@
 # React patterns: exhaustive deps, no wrapper hooks, styled-components outside render, typed Redux hooks
 
+**Date:** 2024-09-12 to 2025-03-24
+
 Four short lessons from day-to-day React work.
 
 ## 1. Respect `react-hooks/exhaustive-deps`

@@ -1,5 +1,7 @@
 # Lessons from migrating a React app to a new monorepo: iframes, base URLs, endpoint constants, shared package
 
+**Date:** 2025-08-21 to 2026-02-12
+
 Notes from migrating a legacy React app to a new front-end monorepo while both versions run side by side (August to October 2025).
 
 ## Terms

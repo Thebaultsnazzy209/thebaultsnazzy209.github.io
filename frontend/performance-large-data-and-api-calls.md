@@ -1,5 +1,7 @@
 # Front-end performance with large data: don't fetch all, mind O(n^2), cut redundant API calls
 
+**Date:** 2025-01-23 to 2025-10-09
+
 Most front-end slowness and crashes we hit were not slow APIs. They were the client doing too much work on too much data, or calling the same endpoint too often. Back-end latency shows up in monitoring; front-end latency and crashes are invisible there.
 
 ## Why it is easy to miss

@@ -1,5 +1,7 @@
 # Managing AI agents: verification is the bottleneck, context engineering is the lever
 
+**Date:** 2026-09-24
+
 Lessons from talks by engineers at Cursor and Anthropic on running coding agents: automate verification, and give agents a map of the product so they stop rediscovering it.
 
 ## 1. Verification
@@ -25,6 +27,12 @@ AI tends to nit-pick and over-engineer, so not every bug or issue it reports des
 AI is a very good engineer with no product context. It writes good code, but the discovery phase repeats on every prompt, and it can make the same mistake again and again, producing wrong output.
 
 **The fix is a feature map:** a written map of the product's features that agents can load instead of rediscovering them.
+
+## Going further
+
+- [Managing AI coding agents like a team](managing-ai-agents-like-a-team.md): the full onboard / delegate / review framework, review rules, cost habits.
+- [Testing tickets with Claude and Playwright](testing-tickets-with-claude-and-playwright.md): the verification workflow above, step by step.
+- [Organizing Claude Code instruction files](organizing-claude-code-instruction-files.md): how to build the shared context.
 
 ## Next steps proposed
 

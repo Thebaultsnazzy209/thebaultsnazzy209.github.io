@@ -1,5 +1,7 @@
 # Code review and git workflow
 
+**Date:** 2024-12-19 to 2025-10-09
+
 A short proposal for how we review code and use git: code owners, small stacked PRs, squash merges, and merging to the main branch first.
 
 ## Goals

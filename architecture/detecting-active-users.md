@@ -1,5 +1,7 @@
 # Detecting active users for round-robin assignment: front-end signal, back-end record
 
+**Date:** 2026-11-06 to 2026-11-09
+
 Design note: a "round robin by active users" feature needs to know who is really working right now. The front end should detect activity; the back end should record it.
 
 ## Background

@@ -1,5 +1,7 @@
 # Working with email templates: client limits, MJML, Handlebars, SendGrid pitfalls and hidden coupling
 
+**Date:** 2025-02-20 to 2025-03-18
+
 Why we keep transactional emails simple, how to maintain MJML sources, and the traps in SendGrid previews and in template logic that lives outside the codebase.
 
 ## 1. Email is not a browser

@@ -1,5 +1,7 @@
 # Component structure: split giant files, call APIs where used, refactor opportunistically
 
+**Date:** 2024-10-03 to 2025-05-23
+
 Keep components small, keep data fetching next to where the data is used, and improve old code whenever you are already in it.
 
 ## Stop having thousands of lines in one file

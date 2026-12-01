@@ -1,5 +1,7 @@
 # Getting better results from Cursor: prompt tips and a debugging case study
 
+**Date:** 2025-04-22 to 2025-06-11
+
 Practical habits for prompting an AI coding assistant, followed by a real debugging session that shows why they work.
 
 ## Tips

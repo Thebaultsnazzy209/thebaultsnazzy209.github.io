@@ -1,5 +1,7 @@
 # Data fetching tools and error notifications: one fetch path, grouped errors, named params
 
+**Date:** 2025-11-07 to 2025-11-19
+
 Two FEv1 request-layer topics from November 2025: the two competing fetch tools, and how error notifications are grouped.
 
 ## 1. Two fetch tools, uneven behavior

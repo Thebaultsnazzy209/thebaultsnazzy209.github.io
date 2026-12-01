@@ -1,5 +1,7 @@
 # Feature environments: spinning up a full four-service preview env
 
+**Date:** 2026-02-25
+
 Some features need all four services running together: legacy front end (FEv1), legacy back end (BEv1), new front end (FEv2, the merchant portal) and new back end (BEv2). The internal feature-environment guide only covered pairs, so this note documents the full set and a rule that needed changing.
 
 ## The problem

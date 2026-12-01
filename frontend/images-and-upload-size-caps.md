@@ -1,5 +1,7 @@
 # Image uploads: size and dimension caps, compression, CDN delivery
 
+**Date:** 2026-07-14 to 2026-09-17
+
 How one oversized image caused a storage egress bill, and how the response evolved from a 5 MB cap to a plan with a smaller cap, dimension limits, CDN delivery and a backend check.
 
 ## Part 1: the egress incident (July 2026)

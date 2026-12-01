@@ -1,5 +1,7 @@
 # i18n migration pitfalls: t() without hooks, TS-only key checks, AI behaviour drift, global t() collisions
 
+**Date:** 2026-01-22 to 2026-03-17
+
 Four gotchas from migrating a large React codebase (partly JavaScript, partly TypeScript) to react-i18next.
 
 ## 1. A global `t()` declared by a third-party editor (January to February 2026)

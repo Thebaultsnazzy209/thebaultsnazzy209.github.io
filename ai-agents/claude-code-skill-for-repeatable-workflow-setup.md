@@ -1,5 +1,7 @@
 # Encoding a repeatable process as a Claude Code skill (building automations from a mapping sheet)
 
+**Date:** 2026-10-27
+
 A team turned a one-off escalation process into a Claude Code skill so anyone on the pod can repeat it, and the first run immediately surfaced the blockers a hand-built workflow would have hidden.
 
 ## The skill
