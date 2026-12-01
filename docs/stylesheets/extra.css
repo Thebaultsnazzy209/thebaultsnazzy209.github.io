@@ -1,0 +1,43 @@
+.hero {
+  padding: 0.5rem 0 1.5rem;
+}
+.hero h1 {
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.2rem;
+}
+.hero .headline {
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin: 0 0 0.8rem;
+}
+.hero .summary {
+  max-width: 46rem;
+  color: var(--md-default-fg-color--light);
+}
+.hero .contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-top: 0.8rem;
+  font-size: 0.75rem;
+}
+.hero .md-button {
+  margin: 0.8rem 0.5rem 0 0;
+}
+.metric {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--md-primary-fg-color);
+}
+[data-md-color-scheme="slate"] .metric {
+  color: var(--md-accent-fg-color);
+}
+.job-meta {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.75rem;
+  margin-top: -0.6rem;
+}

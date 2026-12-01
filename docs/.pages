@@ -1,10 +1,3 @@
 nav:
   - index.md
-  - ai-agents
-  - frontend
-  - i18n
-  - architecture
-  - email
-  - ci-and-tooling
-  - engineering-process
-  - incidents
+  - writing

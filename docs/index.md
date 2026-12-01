@@ -1,95 +1,137 @@
-# Tech sharings
+---
+title: Tom Quách, senior frontend engineer
+hide:
+  - navigation
+  - toc
+---
 
-Technical write-ups by Tom Quach, an engineer at Momos, collected from internal Slack channels, Notion pages and Claude artifacts, and edited for public reading.
+<div class="hero" markdown>
 
-Each note keeps the original reasoning and conclusions. Customer names, colleagues' names, internal links, identifiers and other confidential details have been removed or generalised. Every file ends with a **Sources** line giving the original date(s) and where it was first posted.
+# Tom Quách
 
-A few terms come up often:
+<p class="headline">Senior frontend engineer · React, TypeScript, React Native</p>
 
-- **FEv1 / FEv2:** the legacy React web app (which also hosts the newer app in an iframe) and the newer front-end monorepo (the Merchant Portal).
-- **BEv1 / BEv2:** the legacy and the newer back ends, which share one Postgres database.
+<p class="summary">Software engineer with 7 years across web, mobile and design systems. I make slow products fast, lead large migrations to a clean finish, and write things down so whole teams move faster. I use AI coding agents every day and teach teams to use them well.</p>
 
-## Contents
+<div class="contact" markdown>
+:material-map-marker: Ho Chi Minh City, Vietnam
+:material-email: [qtthong1997@gmail.com](mailto:qtthong1997@gmail.com)
+:material-github: GitHub: [thongquach](https://github.com/thongquach)
+</div>
 
-### Frontend
+[:material-download: Download CV (PDF)](assets/tom-quach-cv.pdf){ .md-button .md-button--primary }
+[:material-book-open-variant: Read my writing](writing/index.md){ .md-button }
 
-| Note | What it covers |
-| --- | --- |
-| [Front-end performance with large data](frontend/performance-large-data-and-api-calls.md) | Don't fetch everything, avoid O(n^2) work on large arrays, and cut redundant API calls (97% fewer calls on one endpoint). |
-| [Component structure and refactoring](frontend/component-structure-and-refactoring.md) | Split giant files, call APIs where the data is used, and refactor when you are already in a file. |
-| [React patterns](frontend/react-patterns-and-hooks.md) | Exhaustive deps, no wrapper hooks, styled-components outside render, typed Redux hooks. |
-| [Feature flags](frontend/feature-flags.md) | One flag structure, fail-open vs fail-closed when config is missing, and removing flags after GA. |
-| [Data fetching and error notifications](frontend/fetching-and-error-notifications.md) | Two fetch tools with different behaviour, grouping duplicate error toasts, named parameters. |
-| [Asset caching and a CDN in front of an SSR app](frontend/asset-caching-and-cdn-rollout.md) | Cache only hashed filenames, set headers after the status is known, and roll out a CDN with one DNS record to undo. |
-| [Diagnosing slow iframe mounts](frontend/diagnosing-slow-iframe-mounts.md) | Reconcile the headline number first, rule out servers, then find the mechanism on one session (render-blocking CSS behind preloads). |
-| [Where page load time goes](frontend/where-page-load-time-goes.md) | Delivery, then payload, then the sequential API chain, with the measurement traps that made the first pass wrong. |
-| [Image uploads](frontend/images-and-upload-size-caps.md) | How one oversized image caused an egress bill, and why to cap both bytes and pixels. |
-| [Rendering HTML safely](frontend/rendering-html-safely.md) | Sanitize at the source and avoid `dangerouslySetInnerHTML`. |
-| [SVGs and icons](frontend/svg-and-icon-guidelines.md) | Bundle size, naming by meaning, avoiding duplicates, image vs component. |
-| [Testing and logging hygiene](frontend/testing-and-logging-hygiene.md) | Select elements by data attributes; stop shipping debug logs. |
+</div>
 
-### Architecture
+## Impact at a glance
 
-| Note | What it covers |
-| --- | --- |
-| [Monitoring a multi-service workflow pipeline](architecture/monitoring-a-workflow-pipeline-end-to-end.md) | Map every hop, choose the right monitoring mechanism, and watch an engine migration for silent failures. |
-| [Design patterns for a durable workflow engine](architecture/durable-workflow-engine-design-patterns.md) | Passing data between nodes, suspend and resume, and failure modes that stay silent. |
-| [Filtering by rule instead of by list](architecture/filtering-by-rule-instead-of-by-list.md) | Store a readable location rule and match it on demand, instead of id lists that go stale. |
-| [Running two generations of a pipeline in parallel](architecture/running-two-generations-of-a-pipeline-in-parallel.md) | Display switch vs pipeline switch, misleading "v2" names, and a scheduler that died silently. |
-| [Keeping data-pipeline coverage honest](architecture/keeping-cdc-coverage-honest.md) | Why hand-picked table lists for analytics sync drift, and how to measure coverage. |
-| [Detecting active users](architecture/detecting-active-users.md) | Why the front end should detect activity and the back end should record it. |
-| [Unifying the ticket permission check](architecture/single-source-ticket-permission-check.md) | One source of truth for ticket access when consumers ask different questions, and a shadow-mode migration plan. |
-| [SaaS SSO case study](architecture/saas-sso-case-study-datadog-slack-atlassian.md) | How Datadog, Slack and Atlassian separate identity, membership and login policy. |
-| [FEv1 to FEv2 migration lessons](architecture/fev1-fev2-migration-lessons.md) | Iframe embedding, who owns the base URL, endpoint constants, a shared package. |
-| [Decision: zustand alongside redux](architecture/zustand-alongside-redux.md) | Adopting zustand for new modules without migrating existing redux code. |
+<div class="grid cards" markdown>
 
-### i18n
+-   <span class="metric">60% faster</span>
+    **Page load time (P95), 10 s → 4 s**
 
-| Note | What it covers |
-| --- | --- |
-| [i18n foundation and typed keys](i18n/fev1-i18n-foundation-and-typed-keys.md) | Nested per-module locale files, compile-time key checks, and a generated key type when TypeScript hit its recursion limit. |
-| [Why flat i18n keys](i18n/flat-keys-and-duplicate-strings.md) | Single-level keys, i18next-cli, and stopping AI from creating duplicate strings. |
-| [i18n migration pitfalls](i18n/i18n-migration-pitfalls.md) | A global `t()` from a third-party package, `t` without hooks, TS-only key checks, AI behaviour drift. |
-| [Translating notifications](i18n/notifications-translation-and-customization.md) | Backend notification translation rules, and the cost of fully custom templates. |
+    Shipped the first feature of a new frontend inside the legacy app, then cut its load time and payload (6.6 MB → 1.5 MB) with a CDN, compression and caching.
 
-### Email
+    [:octicons-arrow-right-24: How it was done](writing/frontend/asset-caching-and-cdn-rollout.md)
 
-| Note | What it covers |
-| --- | --- |
-| [Working with email templates](email/email-templates-mjml-handlebars-sendgrid.md) | Email client limits, MJML, Handlebars in hosted templates, preview pitfalls, hidden coupling. |
-| [Decision: piloting Amazon SES alongside SendGrid](email/decision-sendgrid-vs-ses.md) | Why the new workflow emails are the pilot, and a class-by-class migration plan. |
-| [Choosing an embeddable email editor](email/choosing-an-embeddable-email-editor.md) | Split internal from marketing emails, the drag-and-drop question, the 2026 vendor landscape and licence traps. |
-| [Who renders merchant-designed emails](email/render-merchant-emails-in-house-or-at-the-vendor.md) | In-house with a real template engine or at the vendor, and two assumptions that did not survive testing. |
+-   <span class="metric">12 languages</span>
+    **Localization, from prototype to launch**
 
-### CI and tooling
+    Led the frontend side of translating the whole product: 30 modules, frontend and notifications, with a shared glossary and automated checks. Zero regressions at launch.
 
-| Note | What it covers |
-| --- | --- |
-| [Speeding up CI](ci-and-tooling/speeding-up-ci.md) | Find the critical path first, then two rounds of CI changes across four repos, with timings, risks and branch-protection follow-ups. |
-| [Native toolchain for CI speed](ci-and-tooling/native-toolchain-typescript-7-oxc-vitest-5.md) | TypeScript 7, oxlint, oxfmt, Vitest 5 and Vite+: where each pays off, and the Node version floors. |
-| [Spell checking with CSpell](ci-and-tooling/spell-checking-with-cspell.md) | `words` vs `ignoreWords`, editor vs CI, and why we eventually removed it. |
-| [Feature environments](ci-and-tooling/feature-environments.md) | Spinning up a preview environment with all four services. |
+    [:octicons-arrow-right-24: The foundation](writing/i18n/fev1-i18n-foundation-and-typed-keys.md)
 
-### AI agents
+-   <span class="metric">6.4 GB → 0.43 GB</span>
+    **A crashing page made fast**
 
-| Note | What it covers |
-| --- | --- |
-| [Verification and context engineering](ai-agents/agent-verification-and-context-engineering.md) | Verification is the bottleneck; a feature map gives agents product context. |
-| [Managing AI coding agents like a team](ai-agents/managing-ai-agents-like-a-team.md) | Onboard, delegate, review: context, definitions of done, demanding proof, and cost habits. |
-| [Organizing Claude Code instruction files](ai-agents/organizing-claude-code-instruction-files.md) | Keep always-loaded instructions short and move depth into path-scoped rules. |
-| [Testing tickets with Claude and Playwright](ai-agents/testing-tickets-with-claude-and-playwright.md) | Setup, a worked session, a prompt playbook and ground rules for browser-driven ticket testing. |
-| [Encoding a process as a Claude Code skill](ai-agents/claude-code-skill-for-repeatable-workflow-setup.md) | Turning a one-off build into a repeatable skill, and what the first run uncovered. |
-| [Getting better results from Cursor](ai-agents/cursor-prompting-tips-and-debugging-case.md) | Prompting tips and a debugging case study. |
+    Took an enterprise permissions page from about a minute and frequent browser crashes to 10–25 seconds, by fixing data loading on both frontend and backend.
 
-### Engineering process
+    [:octicons-arrow-right-24: Performance lessons](writing/frontend/performance-large-data-and-api-calls.md)
 
-| Note | What it covers |
-| --- | --- |
-| [Code review and git workflow](engineering-process/code-review-and-git-workflow.md) | Code owners, small stacked PRs, squash merges, merging to main first. |
+-   <span class="metric">~50% faster tests</span>
+    **Hours back for every engineer**
 
-### Incidents
+    Measured CI across four repos, ranked 29 fixes, and cut end-to-end tests from 15 to 8 minutes and unit tests from 11–17 to about 5, which also speeds up urgent fixes.
 
-| Note | What it covers |
-| --- | --- |
-| [TLS inspection vs a TLS 1.3-only CDN](incidents/tls-inspection-vs-tls13-cdn-outage.md) | Diagnosing an outage for clients behind TLS 1.2 inspection, proving it from load balancer logs, and alerting on boot rate. |
-| [A migration deadlocked against live traffic](incidents/migration-lock-ordering-deadlock.md) | Foreign-key lock ordering, a first fix that changed code which never ran, and reading evidence before code. |
+    [:octicons-arrow-right-24: Speeding up CI](writing/ci-and-tooling/speeding-up-ci.md)
+
+-   <span class="metric">End to end</span>
+    **Automation platform migration**
+
+    Owned the move of customers' automation rules to a new workflow engine: reports, rollback plan, about 30 parity fixes, and a self-service migration tool with dry run and one-click undo.
+
+    [:octicons-arrow-right-24: Engine design patterns](writing/architecture/durable-workflow-engine-design-patterns.md)
+
+-   <span class="metric">Team multiplier</span>
+    **AI agents, used well**
+
+    Gave the engineering team a talk and playbook on managing AI coding agents, and built shared skills and instruction files that the team uses daily.
+
+    [:octicons-arrow-right-24: Managing agents like a team](writing/ai-agents/managing-ai-agents-like-a-team.md)
+
+</div>
+
+## Experience
+
+### Momos · Frontend Software Engineer II
+<p class="job-meta">Aug 2024 – now · US startup: an all-in-one engagement platform for restaurant brands (reviews, inbox, cases, surveys, marketing, analytics)</p>
+
+- Implemented the first feature in the new frontend codebase, embedded in the legacy app, and cut its **P95 load time 60%** (10 s → 4 s) and payload **6.6 MB → 1.5 MB** with a CDN, pre-compressed assets and long-lived caching.
+- Led localization from proof of concept to general availability as **frontend lead**: **12 languages, 30 modules**, frontend and backend notifications, with a glossary, automated key generation and AI-agent skills. Shipped with zero regressions.
+- Owned **Automation 3.0** end to end, starting with migrating customers' legacy rules: convertibility report, rollback plan, before/after snapshots and a monitoring runbook. Extended the workflow builder to surveys, reviews and Facebook/Instagram messages.
+- Built a **self-service migration tool** for support to move a customer's legacy automation rules to the new engine, with a dry-run safety gate, rule-by-rule explanations, confirmation prompts and one-click undo, proven on production.
+- Closed the behaviour gaps between the old and new automation engines across **about 30 changes**, so migrated rules reply, assign, retry and skip exactly as before, without touching the legacy system.
+- Delivered automation triggers driven by **AI-assigned feedback tags** across cases, reviews and surveys, verified end to end and released to all accounts after a phased rollout.
+- Retired the legacy automation product for new customers and opened the new workflow builder to every account, using a fail-safe cutoff and a feature flag.
+- Removed misleading failure alerts by separating deliberate skips from real errors, and added automatic retry and clean-up of stuck workflow starts.
+- Built workflow notification emails: localized templates, rendering of brand-authored emails, masking of customers' personal data per recipient, and SLA escalation alerts.
+- Built the company-wide **type-safe feature flag system**, unifying behaviour across both frontends and driving flag clean-up after launch.
+- Cut a permissions page from **about 1 min to 10–25 s** and memory use from **6.4 GB to 0.43 GB**, ending browser crashes.
+- Improved Analytics **P75 load time 13%** by removing **41–97%** of unnecessary API calls on key pages, verified in Datadog.
+- Owned frontend CI/CD: self-hosted runners, unit tests in CI, lint rules that fail the build, and required checks. Measured CI across four repos, ranked 29 improvements and cut test time **about 50%** (end-to-end tests 15 → 8 min, unit tests 11–17 → about 5 min).
+- Hardened logging against credential leaks with a redaction layer for all outbound request logs, and built automated abuse monitoring that runs every 15 minutes.
+- Built a split-tunnel VPN tool for engineers that cut VPN traffic **~31%**.
+- Added two-factor authentication to the mobile app with backward compatibility, and a developer mode that replaced a 20-minute rebuild with instant endpoint switching.
+
+<p class="job-meta">React, React Native, TypeScript, Node.js, Zustand, TanStack Query, Ant Design, Datadog, AWS, Auth0, Claude Code</p>
+
+### Yojee · Frontend Developer, web and mobile
+<p class="job-meta">Jan 2023 – Aug 2024 · Singapore startup: transport management for road carrier networks</p>
+
+- **Sole mobile maintainer**: owned the React Native app end to end, from features and upgrades to store releases.
+- Upgraded React Native **0.67 → 0.73**, improving app **startup time 20%**.
+- Cut mobile deployment time **40%** by removing redundant CI steps.
+- Simplified driver workflows with text recognition, autocomplete and barcode scanning; added location-based task suggestions.
+- Introduced a semantic theming system and a type-safe i18n utility that catches missing translation keys at compile time.
+
+<p class="job-meta">React, React Native, redux-saga, Vision Camera, CircleCI, Fastlane, MUI, Nx</p>
+
+### Employment Hero · Frontend Developer, web and mobile
+<p class="job-meta">Apr 2021 – Dec 2022 · Australian unicorn: cloud HR, payroll and benefits</p>
+
+- Maintained the company **design system**: reusable components following Atomic Design, UI/UX and accessibility reviews.
+- Owned the library's API, versioning and deprecations, including custom ESLint rules to retire legacy components.
+- Drove **TypeScript adoption**: delivered the company's first TypeScript feature and migrated Flow, JavaScript and ReasonML code.
+- Implemented a super-app feature flag for partial rollout and instant reversal; added analytics tracking and mobile end-to-end tests.
+
+<p class="job-meta">React, React Native, Redux Toolkit, styled-components, Emotion, Jest, Detox, Docusaurus</p>
+
+### Netcompany · Developer
+<p class="job-meta">Feb 2020 – Mar 2021 · Large Northern European IT services company</p>
+
+- Built insurance and public-health websites for Danish clients (React, Guidewire Jutro, Microsoft Dynamics CRM, .NET, SQL).
+
+## Skills
+
+**Core:** React · TypeScript · React Native · Zustand · Redux · TanStack Query · i18n · design systems · web performance and CDNs · Jest
+
+**Also:** Node.js · SQL · AWS · Datadog · GitHub Actions · CircleCI · Fastlane · Detox · Claude Code and AI-agent workflows
+
+## Education
+
+**B.Sc. Computer Science**, Vietnamese-German University with Frankfurt University of Applied Sciences, 2016–2020. GPA 8.7 (Excellent), **ranked 2nd**.
+
+- 100% tuition scholarship for 3 years; DAAD scholarship for a semester in Germany
+- Thesis: deep neural networks to segment COVID-19 CT images
+- English: IELTS 7.5 · Vietnamese: native
