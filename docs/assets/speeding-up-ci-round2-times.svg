@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" font-family="system-ui, sans-serif" font-size="13" fill="#888888">
+  <title>CI time before and after, round 2</title>
+  <line x1="60" y1="210" x2="540" y2="210" stroke="#888888"/>
+  <line x1="60" y1="30" x2="60" y2="210" stroke="#888888"/>
+  <text x="8" y="22">minutes</text>
+  <text x="48" y="214" text-anchor="end">0</text>
+  <text x="48" y="154" text-anchor="end">5</text>
+  <text x="48" y="94" text-anchor="end">10</text>
+  <text x="48" y="34" text-anchor="end">15</text>
+  <rect x="100" y="54" width="60" height="156" fill="#4F7FD8"/>
+  <rect x="170" y="114" width="60" height="96" fill="#E08A3C"/>
+  <text x="130" y="48" text-anchor="middle">13</text>
+  <text x="200" y="108" text-anchor="middle">~8</text>
+  <text x="180" y="232" text-anchor="middle">FEv2 PR checks</text>
+  <rect x="330" y="72" width="60" height="138" fill="#4F7FD8"/>
+  <rect x="400" y="144" width="60" height="66" fill="#E08A3C"/>
+  <text x="360" y="66" text-anchor="middle">~11.5</text>
+  <text x="430" y="138" text-anchor="middle">~5.5</text>
+  <text x="410" y="232" text-anchor="middle">BEv1 Lambda test job</text>
+  <rect x="380" y="6" width="12" height="12" fill="#4F7FD8"/><text x="396" y="17">before</text>
+  <rect x="450" y="6" width="12" height="12" fill="#E08A3C"/><text x="466" y="17">after</text>
+</svg>
