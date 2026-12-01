@@ -1,8 +1,7 @@
-"""Render docs/index.md into a print-ready CV and save it as docs/assets/tom-quach-cv.pdf.
+"""Render cv/cv.md into docs/assets/tom-quach-cv.pdf, styled like Tom's Word CV.
 
-The portfolio page is the single source of truth: this script keeps its hero, Experience,
-Skills and Education sections and drops the impact cards and buttons, which only make sense
-on the web.
+cv/cv.md is the single source: the portfolio page includes its sections too, so the site and the
+PDF always say the same thing. The public PDF leaves the phone number out on purpose.
 
     pip install -r requirements.txt
     python scripts/build_cv.py
@@ -17,7 +16,7 @@ import tempfile
 import markdown
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = ROOT / "docs" / "index.md"
+SRC = ROOT / "cv" / "cv.md"
 OUT = ROOT / "docs" / "assets" / "tom-quach-cv.pdf"
 CHROME_CANDIDATES = [
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -25,59 +24,60 @@ CHROME_CANDIDATES = [
     "chromium",
 ]
 
-CSS = """
-@page { size: A4; margin: 13mm 14mm; }
-body { font: 9.6pt/1.42 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #18212c; }
-h1 { font-size: 24pt; margin: 0; letter-spacing: -0.02em; }
-.headline { font-size: 11.5pt; font-weight: 600; margin: 2pt 0 4pt; }
-.summary { margin: 0 0 4pt; color: #3a4552; }
-.contact { color: #3a4552; margin-bottom: 8pt; }
-.contact span + span::before { content: " · "; }
-h2 { font-size: 12pt; border-bottom: 1.5pt solid #3f51b5; padding-bottom: 2pt; margin: 10pt 0 4pt; }
-h3 { font-size: 10.5pt; margin: 7pt 0 0; break-after: avoid; }
-.job-meta { color: #5a6573; margin: 0 0 2pt; font-size: 8.8pt; }
-ul { margin: 2pt 0 2pt; padding-left: 13pt; }
-li { margin: 0 0 1.6pt; break-inside: avoid; }
-p { margin: 2pt 0; }
-a { color: inherit; text-decoration: none; }
+NAME = "TOM QUÁCH"
+TITLE = "SOFTWARE ENGINEER - WEB, MOBILE &amp; DESIGN SYSTEMS"
+CONTACT = [
+    "Ho Chi Minh City, Vietnam",
+    '<a href="mailto:qtthong1997@gmail.com">qtthong1997@gmail.com</a>',
+    '<a href="https://www.linkedin.com/in/tomquach1997/">linkedin.com/in/tomquach1997</a>',
+    '<a href="https://thongquach.github.io/tech-sharings/">Portfolio</a>',
+]
+
+GOLD = "#B8860B"
+CSS = f"""
+@page {{ size: Letter; margin: 0.5in 0.75in; }}
+body {{ font: 10.5pt/1.2 Helvetica, Arial, sans-serif; color: #000; margin: 0; }}
+header {{ text-align: center; margin-bottom: 6pt; }}
+header h1 {{ font-size: 24pt; font-weight: 700; letter-spacing: 0.02em; margin: 0 0 3pt; }}
+header .title {{ font-size: 12pt; letter-spacing: 0.02em; margin: 0 0 3pt; }}
+header .contact {{ font-size: 10.5pt; color: #555; margin: 0; }}
+header .contact span + span::before {{ content: "  |  "; white-space: pre; }}
+h2 {{ color: {GOLD}; font-size: 13pt; font-weight: 700; text-transform: uppercase;
+     border-bottom: 1pt solid {GOLD}; padding-bottom: 1pt; margin: 8pt 0 3pt; break-after: avoid; }}
+.role {{ margin: 6pt 0 2pt; break-after: avoid; }}
+.role .date {{ color: #555; float: right; }}
+.org {{ margin: 0 0 2pt; }}
+ul {{ margin: 0; padding-left: 14pt; list-style: none; }}
+ul > li {{ margin: 0 0 1.2pt; position: relative; }}
+ul ul > li {{ break-inside: avoid; }}
+ul > li::before {{ content: "•"; position: absolute; left: -10pt; }}
+ul ul {{ margin-top: 2pt; padding-left: 16pt; }}
+ul ul > li::before {{ content: "○"; left: -12pt; font-size: 8pt; top: 1.5pt; }}
+p {{ margin: 0; }}
+a {{ color: inherit; text-decoration: none; }}
 """
 
-
-def section(md_text: str, heading: str) -> str:
-    match = re.search(rf"^## {heading}\n(.*?)(?=^## |\Z)", md_text, re.S | re.M)
-    return match.group(1).strip() if match else ""
+ORDER = ("about", "skills", "education", "experience")
 
 
-def strip_icons(text: str) -> str:
-    return re.sub(r":[a-z0-9]+(-[a-z0-9]+)+:\s*", "", text)
+def section(text: str, name: str) -> str:
+    match = re.search(
+        rf"<!-- --8<-- \[start:{name}\] -->\n(.*?)<!-- --8<-- \[end:{name}\] -->", text, re.S
+    )
+    if not match:
+        sys.exit(f"cv/cv.md has no '{name}' section")
+    return match.group(1)
 
 
 def main() -> None:
     text = SRC.read_text()
-    body = re.sub(r"^---\n.*?\n---\n", "", text, flags=re.S)
-
-    headline = re.search(r'<p class="headline">(.*?)</p>', body).group(1)
-    summary = re.search(r'<p class="summary">(.*?)</p>', body).group(1)
-    contact_block = re.search(r'<div class="contact" markdown>\n(.*?)\n</div>', body, re.S).group(1)
-    contacts = [
-        markdown.markdown(strip_icons(line)).removeprefix("<p>").removesuffix("</p>")
-        for line in contact_block.splitlines()
-        if line.strip()
-    ]
-    contacts.append("Portfolio and writing: thongquach.github.io/tech-sharings")
-
-    md = markdown.Markdown(extensions=["md_in_html"])
-    parts = []
-    for heading in ("Experience", "Skills", "Education"):
-        parts.append(f"<h2>{heading}</h2>" + md.reset().convert(section(body, heading)))
-
+    md = markdown.Markdown(extensions=["md_in_html"], tab_length=4)
+    body = "".join(md.reset().convert(section(text, name)) for name in ORDER)
+    contact = "".join(f"<span>{c}</span>" for c in CONTACT)
     html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Tom Quách CV</title>
 <style>{CSS}</style></head><body>
-<h1>Tom Quách</h1>
-<p class="headline">{headline}</p>
-<p class="summary">{summary}</p>
-<p class="contact">{''.join(f'<span>{c}</span>' for c in contacts)}</p>
-{''.join(parts)}
+<header><h1>{NAME}</h1><p class="title">{TITLE}</p><p class="contact">{contact}</p></header>
+{body}
 </body></html>"""
 
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as handle:
