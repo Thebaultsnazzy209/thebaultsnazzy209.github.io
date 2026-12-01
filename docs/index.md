@@ -17,6 +17,7 @@ hide:
 :material-map-marker: Ho Chi Minh City, Vietnam
 :material-email: [qtthong1997@gmail.com](mailto:qtthong1997@gmail.com)
 :material-github: GitHub: [thongquach](https://github.com/thongquach)
+:material-linkedin: LinkedIn: [tomquach1997](https://www.linkedin.com/in/tomquach1997/)
 </div>
 
 [:material-download: Download CV (PDF)](assets/tom-quach-cv.pdf){ .md-button .md-button--primary }
