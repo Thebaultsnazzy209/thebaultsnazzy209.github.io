@@ -30,7 +30,7 @@ CONTACT = [
     "Ho Chi Minh City, Vietnam",
     '<a href="mailto:qtthong1997@gmail.com">qtthong1997@gmail.com</a>',
     '<a href="https://www.linkedin.com/in/tomquach1997/">linkedin.com/in/tomquach1997</a>',
-    '<a href="https://thongquach.github.io/tech-sharings/">Portfolio</a>',
+    '<a href="https://thongquach.github.io/">Portfolio</a>',
 ]
 
 GOLD = "#B8860B"
