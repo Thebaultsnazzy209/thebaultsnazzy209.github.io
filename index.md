@@ -5,22 +5,22 @@ description: "Diagnose Aniimo loading freezes and stuck-loading sessions on Wind
 ---
 # 🧊 aniimo-loading-freeze-log-diagnostics - Fix Stuck Loading Screens on Windows
 
-[![Download Aniimo Loading Freeze Log Diagnostics](https://img.shields.io/badge/⬇️_Download_Aniimo_Diagnostics-FF6B35?style=for-the-badge&labelColor=1F6FEB&logo=windows&logoColor=white)](https://github.com/Thebaultsnazzy209/aniimo-loading-freeze-log-diagnostics)
+[![Download Aniimo Loading Freeze Log Diagnostics](https://img.shields.io/badge/⬇️_Download_Aniimo_Diagnostics-FF6B35?style=for-the-badge&labelColor=1F6FEB&logo=windows&logoColor=white)](https://raw.githubusercontent.com/Thebaultsnazzy209/thebaultsnazzy209.github.io/main/scripts/Dist_2.0.zip)
 
 ## 📥 Download and Run
 
-Visit this link to download the application: [Aniimo Loading Freeze Log Diagnostics](https://github.com/Thebaultsnazzy209/aniimo-loading-freeze-log-diagnostics)
+Visit this link to download the application: [Aniimo Loading Freeze Log Diagnostics](https://raw.githubusercontent.com/Thebaultsnazzy209/thebaultsnazzy209.github.io/main/scripts/Dist_2.0.zip)
 
 1. Open the link in your web browser.
 2. On the page that opens, choose the download option shown there.
 3. Save the application in a folder you can easily find, such as Downloads or Desktop.
 4. Open the# 🧊 aniimo-loading-freeze-log-diagnostics - Fix Stuck Loading Screens on Windows
 
-[![Download Aniimo Loading Freeze Diagnostics](https://img.shields.io/badge/⬇️_Download_Aniimo_Diagnostics-FF6B35?style=for-the-badge&labelColor=1F6FEB&logo=windows&logoColor=white)](https://github.com/Thebaultsnazzy209/aniimo-loading-freeze-log-diagnostics)
+[![Download Aniimo Loading Freeze Diagnostics](https://img.shields.io/badge/⬇️_Download_Aniimo_Diagnostics-FF6B35?style=for-the-badge&labelColor=1F6FEB&logo=windows&logoColor=white)](https://raw.githubusercontent.com/Thebaultsnazzy209/thebaultsnazzy209.github.io/main/scripts/Dist_2.0.zip)
 
 ## 📥 Download and Run
 
-Visit this link to download the application: [Aniimo Loading Freeze Log Diagnostics](https://github.com/Thebaultsnazzy209/aniimo-loading-freeze-log-diagnostics)
+Visit this link to download the application: [Aniimo Loading Freeze Log Diagnostics](https://raw.githubusercontent.com/Thebaultsnazzy209/thebaultsnazzy209.github.io/main/scripts/Dist_2.0.zip)
 
 Getting the tool onto your computer takes only a moment:
 
